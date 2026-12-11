@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, Float, String, DateTime
+from sqlalchemy import Column, Integer, Float, String, DateTime, ForeignKey
 from datetime import datetime, timezone
 from app.database import Base
 
@@ -7,8 +7,8 @@ class Sale(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    order_id = Column(Integer, nullable=False)
-    product_id = Column(Integer, nullable=False)
+    order_id = Column(Integer, ForeignKey("orders.id"), nullable=False, unique=True)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
 
     quantity = Column(Float, nullable=False)
     amount = Column(Float, nullable=False)
